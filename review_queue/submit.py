@@ -65,15 +65,22 @@ def submit(
     candidate_text = diff_mod.review_text(candidate_bytes)
     before = (target_path_for_diff.read_text(encoding="utf-8")
               if target_path_for_diff is not None and target_path_for_diff.exists() else "")
+
+    def review_path(path: Path) -> str:
+        resolved = path.resolve()
+        repo = queue_dir.parent.resolve()
+        return (resolved.relative_to(repo) if resolved.is_relative_to(repo) else path).as_posix()
+
+    candidate_ref = review_path(candidate_path)
     diff_text = diff_mod.unified_text_diff(
         before, candidate_text,
-        before_label=str(target_path_for_diff) if target_path_for_diff else "/dev/null",
-        after_label=str(candidate_path),
+        before_label=review_path(target_path_for_diff) if target_path_for_diff else "/dev/null",
+        after_label=candidate_ref,
     )
 
     fm = {
         "record_type": record_type,
-        "candidate_ref": str(candidate_path.as_posix()),
+        "candidate_ref": candidate_ref,
         "candidate_sha256": hashlib.sha256(candidate_bytes).hexdigest(),
         "provenance_ref": provenance_ref,
         "diff": diff_text,

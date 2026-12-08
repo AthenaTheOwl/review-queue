@@ -1,0 +1,2 @@
+# The review digest binds the exact submitted bytes across platforms.
+examples/candidates/*.md text eol=lf

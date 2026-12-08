@@ -92,7 +92,7 @@ def decide(
 
     approved_sha256 = None
     if decision == "edit":
-        approved_sha256 = _edited_digest(record, edit_diff, repo_root or Path.cwd())
+        approved_sha256 = _edited_digest(record, edit_diff, repo_root or record.path.parent.parent)
 
     verdict: dict = {
         "reviewer": reviewer,

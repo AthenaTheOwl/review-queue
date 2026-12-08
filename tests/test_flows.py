@@ -43,6 +43,8 @@ def test_submit_writes_pending_record(repo: Path) -> None:
         now="2026-08-14T12:00:00Z",
     )
     assert rec.fm["status"] == "pending"
+    assert rec.fm["candidate_ref"] == "examples/candidate.md"
+    assert "+++ examples/candidate.md" in rec.fm["diff"]
     assert rec.fm["id"].startswith("rec-2026-08-14-")
     assert rec.path.exists()
     reloaded = records.load(rec.path)

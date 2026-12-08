@@ -18,19 +18,20 @@ python -m review_queue show
 
 ```
 review-queue - promotion-record queue
-4 record(s) - pending=1  approved=1  published=1  rejected=1 (ranked: rows awaiting a verdict first, then most recent)
+5 record(s) - pending=2  approved=1  published=1  rejected=1 (ranked: rows awaiting a verdict first, then most recent)
 
 id                     status      type           decision  created              target
 ---------------------------------------------------------------------------------------
+rec-2026-12-08-001     pending     test-case      -         2026-12-08T18:56:34Z file://docs/reviewed/langgraph-checkpoint-roundtrip.md
 rec-2026-08-18-001     pending     test-case      -         2026-08-18T09:12:00Z file://tests/test_loader_bare_scheme.py
 rec-2026-08-17-001     approved    skill          edit      2026-08-17T10:00:00Z file://skills/redact-check.md
 rec-2026-08-14-001     published   memory-update  approve   2026-08-14T12:34:56Z file://docs/memory/scoring-pipeline-quirks.md
 rec-2026-08-16-001     rejected    brief          reject    2026-08-16T14:20:00Z file://drafts/ercot-queue-doubled.md
 
-needs attention: 1 record(s) pending a human verdict - oldest is rec-2026-08-18-001 (test-case, queued 2026-08-18T09:12:00Z). decide with `python -m review_queue decide --record-id rec-2026-08-18-001 --verdict approve --reviewer <you>`.
+needs attention: 2 record(s) pending a human verdict - oldest is rec-2026-08-18-001 (test-case, queued 2026-08-18T09:12:00Z). decide with `python -m review_queue decide --record-id rec-2026-08-18-001 --verdict approve --reviewer <you>`.
 ```
 
-One record is still pending. The other three carry a decision and the name of who made it. The queue's whole job is to keep that pending row pending until a human clears it.
+Two records are pending. The December candidate asks whether a database-backed checkpoint preserves the W47 in-memory reset result on an application route. The original replay records two package versions and stops before the storage boundary. [Candidate, source and proposed assertions](examples/candidates/langgraph-checkpoint-roundtrip.md)
 
 ## The rest of the verbs
 
