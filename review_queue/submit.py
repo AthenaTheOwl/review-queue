@@ -6,20 +6,20 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from review_queue import diff as diff_mod
-from review_queue import schema
-from review_queue.records import Record, save
+from review_queue import frontmatter, schema
+from review_queue.records import Record
 
 
 def _now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def _next_id(queue_dir: Path, today: str) -> str:
+def _next_id(queue_dir: Path, decided_dir: Path, today: str) -> str:
     """Allocate the next sequential id for `today`."""
     prefix = f"rec-{today}-"
     existing = []
-    if queue_dir.exists():
-        for p in queue_dir.glob(f"{prefix}*.md"):
+    for directory in (queue_dir, decided_dir):
+        for p in directory.glob(f"{prefix}*.md"):
             tail = p.stem.removeprefix(prefix)
             try:
                 existing.append(int(tail))
@@ -36,6 +36,7 @@ def submit(
     target: str,
     record_type: str,
     queue_dir: Path,
+    decided_dir: Path | None = None,
     target_path_for_diff: Path | None = None,
     record_id: str | None = None,
     now: str | None = None,
@@ -57,7 +58,7 @@ def submit(
 
     now_iso = now or _now_iso()
     today = now_iso[:10]
-    rid = record_id or _next_id(queue_dir, today)
+    decided_dir = decided_dir or queue_dir.parent / "decided"
 
     # The review diff and digest must describe the same single read of the payload.
     candidate_bytes = candidate_path.read_bytes()
@@ -71,7 +72,6 @@ def submit(
     )
 
     fm = {
-        "id": rid,
         "record_type": record_type,
         "candidate_ref": str(candidate_path.as_posix()),
         "candidate_sha256": hashlib.sha256(candidate_bytes).hexdigest(),
@@ -82,15 +82,28 @@ def submit(
         "created_at": now_iso,
         "verdicts": [],
     }
-    schema.validate(fm)
-
     body = (
         "# Candidate diff\n\n"
         "```diff\n"
         f"{diff_text}\n"
         "```\n"
     )
-    record_path = queue_dir / f"{rid}.md"
-    record = Record(fm=fm, body=body, path=record_path)
-    save(record)
-    return record
+    queue_dir.mkdir(parents=True, exist_ok=True)
+    while True:
+        rid = record_id or _next_id(queue_dir, decided_dir, today)
+        fm["id"] = rid
+        schema.validate(fm)
+        record_path = queue_dir / f"{rid}.md"
+        try:
+            with record_path.open("x", encoding="utf-8") as handle:
+                # A concurrent publisher writes the archive before freeing the queue name.
+                archived = (decided_dir / record_path.name).exists()
+                if not archived:
+                    handle.write(frontmatter.wrap(fm, body))
+            if not archived:
+                return Record(fm=fm, body=body, path=record_path)
+            record_path.unlink()
+        except FileExistsError:
+            pass
+        if record_id is not None:
+            raise ValueError(f"record ID already exists: {record_id}")

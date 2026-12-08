@@ -9,6 +9,14 @@ from pathlib import Path
 import pytest
 
 from review_queue import cli
+
+
+def test_show_record_displays_reviewed_diff_and_source(capsys):
+    root = Path(__file__).resolve().parents[1]
+    assert cli.main(["--repo-root", str(root), "show", "--record-id", "rec-2026-08-18-001"]) == 0
+    text = capsys.readouterr().out
+    assert "trace://review-queue/ci/2026-08-18.jsonl#evt-7" in text
+    assert "+def test_loader_drops_bare_scheme_provenance" in text
 from review_queue import records as records_mod
 
 

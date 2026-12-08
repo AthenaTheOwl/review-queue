@@ -13,6 +13,25 @@ from typing import Iterable
 
 from review_queue.records import Record
 
+
+def render_detail(record: Record) -> str:
+    fields = record.fm
+    lines = [
+        f"{record.id}  {record.status}  {fields['record_type']}",
+        f"Candidate: {fields['candidate_ref']}",
+        f"Target: {fields['target']}",
+        f"Provenance: {fields['provenance_ref']}",
+        "",
+        "Submitted diff",
+        fields["diff"] or "(no textual changes)",
+    ]
+    for verdict in fields.get("verdicts") or []:
+        lines.extend(["", f"{verdict['decided_at']}  {verdict['reviewer']}  {verdict['decision']}"])
+        for key in ("note", "edit_diff"):
+            if verdict.get(key):
+                lines.append(verdict[key])
+    return "\n".join(lines)
+
 # rank order: rows that still need a human come first.
 _STATUS_RANK = {
     "pending": 0,

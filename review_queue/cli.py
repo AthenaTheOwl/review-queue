@@ -36,13 +36,14 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = p.add_subparsers(dest="command", required=True)
 
-    sub.add_parser(
+    show = sub.add_parser(
         "show",
         help=(
             "Print a readable, ranked view of the committed promotion-records "
             "(rows awaiting a verdict first). Read-only, no args needed."
         ),
     )
+    show.add_argument("--record-id", help="Read the submitted diff, provenance and verdict history.")
 
     sub.add_parser(
         "validate",
@@ -148,6 +149,17 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "show":
         roots = _default_roots(repo_root)
+        if args.record_id:
+            if not schema_mod.ID_RE.fullmatch(args.record_id):
+                parser.error("expected a record ID such as rec-2026-08-18-001")
+            matches = [root / f"{args.record_id}.md" for root in roots]
+            matches = [path for path in matches if path.is_file()]
+            if not matches:
+                parser.error(f"record not found: {args.record_id}")
+            if len(matches) > 1:
+                parser.error(f"ambiguous record ID: {', '.join(str(path) for path in matches)}")
+            print(show_mod.render_detail(records_mod.load(matches[0])))
+            return 0
         records = records_mod.iter_records(roots)
         print(show_mod.render(records))
         return 0

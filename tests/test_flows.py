@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -83,6 +84,32 @@ def test_submit_next_id_uses_max_not_count(repo: Path) -> None:
         now="2026-08-14T12:00:00Z",
     )
     assert rec.fm["id"] == "rec-2026-08-14-006"
+
+
+def test_archived_and_concurrent_submissions_keep_separate_ids(repo: Path) -> None:
+    options = dict(candidate_path=repo / "examples/candidate.md", provenance_ref="trace://run/one",
+                   target="file://out.md", record_type="memory-update",
+                   queue_dir=repo / "queue", now="2026-08-14T12:00:00Z")
+    first = submit.submit(**options)
+    decide.decide(record_id=first.id, decision="approve", reviewer="reader",
+                  search_roots=[repo / "queue"])
+    archived = publish.publish(record_id=first.id, queue_dir=repo / "queue",
+                               decided_dir=repo / "decided", repo_root=repo)
+    saved = archived.path.read_bytes()
+    # A receipt lookup must not rewrite the target if another editor changed it later.
+    output = repo / "out.md"
+    output.write_text("newer content", encoding="utf-8")
+    retry = publish.publish(record_id=first.id, queue_dir=repo / "queue",
+                            decided_dir=repo / "decided", repo_root=repo)
+    assert retry.path == archived.path
+    assert output.read_text(encoding="utf-8") == "newer content"
+    with pytest.raises(ValueError, match="already exists"):
+        submit.submit(**options, record_id=first.id)
+    with ThreadPoolExecutor(max_workers=4) as workers:
+        records_created = list(workers.map(lambda _: submit.submit(**options), range(4)))
+    assert {r.id for r in records_created} == {f"rec-2026-08-14-{n:03}" for n in range(2, 6)}
+    assert archived.path.read_bytes() == saved
+    assert all(records.load(r.path).id == r.id for r in records_created)
 
 
 def test_submit_refuses_empty_provenance(repo: Path) -> None:

@@ -6,8 +6,8 @@ from pathlib import Path
 from typing import Iterable
 
 from review_queue import diff as diff_mod
-from review_queue import state
-from review_queue.records import Record, find, save
+from review_queue import schema, state
+from review_queue.records import Record, find, load, save
 
 
 class PublishError(RuntimeError):
@@ -80,15 +80,37 @@ def publish(
     repo_root: Path,
     search_roots: Iterable[Path] | None = None,
 ) -> Record:
+    if not schema.ID_RE.fullmatch(record_id):
+        raise FileNotFoundError(f"record not found: {record_id}")
     roots = list(search_roots) if search_roots else [queue_dir]
     record = find(record_id, roots)
     if record is None:
-        raise FileNotFoundError(f"record not found: {record_id}")
+        archived = find(record_id, [decided_dir])
+        if archived is None:
+            raise FileNotFoundError(f"record not found: {record_id}")
+        try:
+            schema.validate(archived.fm)
+            state.consistency_check(archived.fm)
+        except (schema.SchemaError, state.TransitionError) as exc:
+            raise PublishError(f"invalid archived decision {record_id}: {exc}") from exc
+        if archived.id != record_id or archived.status != "published":
+            raise PublishError(f"archived record {record_id} has no matching publication")
+        return archived
 
     if record.fm["status"] != "approved":
         raise PublishError(
             f"publish requires status=approved, got {record.fm['status']!r}"
         )
+
+    decided_path = decided_dir / f"{record.id}.md"
+    if decided_path.exists():
+        archived = load(decided_path)
+        if archived.fm != {**record.fm, "status": "published"} or archived.body != record.body:
+            raise PublishError(f"another decision already uses {record.id}; resubmit under a new ID")
+        # A prior publish archived the decision but did not finish removing its queue copy.
+        if record.path == queue_dir / decided_path.name:
+            record.path.unlink(missing_ok=True)
+        return archived
 
     target = record.fm["target"]
     if target.startswith("file://"):
@@ -106,7 +128,6 @@ def publish(
     state.assert_transition(record.fm["status"], "published")
     record.fm["status"] = "published"
 
-    decided_path = decided_dir / f"{record.fm['id']}.md"
     record.path = decided_path
     save(record)
 

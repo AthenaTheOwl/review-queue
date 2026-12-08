@@ -57,6 +57,16 @@ yet its lower bound is about 0.784; see `docs/METHODOLOGY.md`.
 
 ## Publishing
 
+Before deciding, open the queued record by ID. The command displays the submitted diff,
+its source and destination, and any reviewer notes or edit patches already recorded.
+The same ID follows the record into the published archive.
+Repeating a completed publish returns that archived record and preserves later edits
+to the destination.
+
+```bash
+python -m review_queue show --record-id rec-2026-08-18-001
+```
+
 New submissions pin `candidate_sha256` from the same bytes used to build their
 review diff. File publishing reads the candidate once, checks that digest, and
 writes the approved bytes. If the candidate changes after submission, publication
