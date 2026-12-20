@@ -2,6 +2,15 @@
 
 A draft came in claiming the ERCOT large-load queue doubled quarter over quarter. The source was one screenshot. It sits in the queue now with a recorded verdict — rejected, by a named human, at 14:55:10 — because "doubled quarter over quarter" with no queue export behind it is a headline, not a fact. review-queue is the thing that made someone stop and say no before it shipped.
 
+## Try a review
+
+Run `streamlit run streamlit_app.py` and choose a proposal. You get the diff,
+the target and the source reference before the reviewer’s note. Decide whether
+to ship, edit, reject or ask for evidence. The skill proposal shows the exact
+line the reviewer changed. “Need more evidence” is a practice response only.
+Switch to **Inspect the queue** to inspect the records. The exercise writes
+no verdicts.
+
 ## What it does
 
 An agent produces a candidate — a test case, a memory update, a draft brief, a skill, a contract clause. Most pipelines auto-promote it. This one doesn't. The candidate lands in a queue as a typed record carrying its provenance, its diff against current state, and a verdict slot that starts empty. A human approves, rejects, or edits. The action is logged. Only then does anything ship.

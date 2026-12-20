@@ -45,6 +45,31 @@ if not recs:
     st.warning("no promotion-records found under queue/, decided/, or examples/")
     st.stop()
 
+# Keep both the decision table and the markdown verdict context off the practice screen.
+practice = {r.fm["id"]: r.fm for r in records_mod.iter_records([REPO / "decided"])
+            if r.fm.get("verdicts") and r.fm.get("diff")}
+if practice and st.radio("View", ["Try a review", "Inspect the queue"], horizontal=True) == "Try a review":
+    st.subheader("Would you ship this change?")
+    st.caption("Read a saved proposal. Pick a decision before seeing the recorded review. This exercise writes nothing.")
+    item = st.selectbox("Proposal", sorted(practice),
+                        format_func=lambda k: f"{practice[k]['record_type']} · {k}")
+    record = practice[item]
+    st.code(record["diff"], language="diff")
+    st.text(f"Source reference: {record.get('provenance_ref', 'absent')}")
+    st.text(f"Target: {record.get('target', 'unspecified')}")
+    choice = st.radio("Your decision", ["approve", "edit", "reject", "need more evidence"],
+                      index=None, horizontal=True, key=f"decision-{item}")
+    if choice:
+        saved = record["verdicts"][-1]
+        st.subheader(f"You chose {choice} · recorded decision was {saved['decision']}")
+        if saved.get("note"):
+            st.write(saved["note"])
+        if saved.get("edit_diff"):
+            st.code(saved["edit_diff"], language="diff")
+        st.caption("A recorded decision is one reviewer’s judgment. What would change yours?")
+        st.button("Try again", on_click=st.session_state.pop, args=(f"decision-{item}", None))
+    st.stop()
+
 ranked = show_mod.rank(recs)
 counts = show_mod.status_counts(ranked)
 pending = counts.get("pending", 0)
