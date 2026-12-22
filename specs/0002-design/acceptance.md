@@ -1,4 +1,4 @@
-# Acceptance — 0002 Design ledger
+# Acceptance: 0002 Design ledger
 
 "v0.1 done" means the following hold simultaneously.
 

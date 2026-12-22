@@ -1,4 +1,4 @@
-# Requirements — 0002 Design ledger
+# Requirements: 0002 Design ledger
 
 Spec 0002 turns the foundation schema into a runnable CLI plus the
 calibration discipline that lets ReviewQueue evolve. R-RQ-001 through

@@ -62,7 +62,7 @@ review-queue/
 The CLI is the only mutator. Records are checked-in Markdown; the
 schema is the contract; the state machine is the gate. A queue entry
 without a verdict is pending. A queue entry with a verdict is on its
-way out — either to `decided/` (after publish) or annotated in place
+way out, either to `decided/` (after publish) or annotated in place
 (after reject or supersede).
 
 ## What lives outside this repo

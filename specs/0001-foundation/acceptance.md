@@ -1,4 +1,4 @@
-# Acceptance — 0001 Foundation
+# Acceptance: 0001 Foundation
 
 "v0 done" means the following hold simultaneously.
 

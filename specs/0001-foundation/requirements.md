@@ -1,4 +1,4 @@
-# Requirements — 0001 Foundation
+# Requirements: 0001 Foundation
 
 Numbered requirements for the v0 scaffold of review-queue. The R-RQ-*
 prefix is the brand tag and appears in every downstream spec, decision,

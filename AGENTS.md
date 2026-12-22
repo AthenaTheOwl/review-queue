@@ -1,4 +1,4 @@
-# AGENTS.md — review-queue
+# AGENTS.md: review-queue
 
 Operating contract for AI agents working in this repo. Conventions
 match the AthenaTheOwl portfolio so an agent already trained on the
@@ -42,9 +42,9 @@ Planned local gates before pushing:
 - `pytest`
 - `voice_lint.py` on `docs/` and `examples/`
 - `spec_check.py` against `specs/`
-- `validate_records.py` — every record in `queue/` and `decided/`
+- `validate_records.py`: every record in `queue/` and `decided/`
   validates against the promotion-record schema
-- `provenance_check.py` — every approved record carries a non-empty
+- `provenance_check.py`: every approved record carries a non-empty
   provenance ref
 
 ## Out of scope

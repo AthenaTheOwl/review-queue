@@ -1,4 +1,4 @@
-# METHODOLOGY — scoring and calibration
+# METHODOLOGY: scoring and calibration
 
 ReviewQueue is, at heart, a calibration instrument. Every approved
 record is a recorded reviewer judgment against an AI-generated
@@ -12,12 +12,12 @@ often the score is read.
 A row in the calibration set is a published or decided record with
 the following fields populated:
 
-- `id` — the record identifier
-- `record_type` — the calibration set the row belongs to
-- `provenance_ref` — URI pointing at the producing agent run
-- the first verdict in `verdicts[]` — the reviewer, the decision,
+- `id`: the record identifier
+- `record_type`: the calibration set the row belongs to
+- `provenance_ref`: URI pointing at the producing agent run
+- the first verdict in `verdicts[]`: the reviewer, the decision,
   the decided_at timestamp
-- `created_at` — used as the start of the verdict-latency window
+- `created_at`: used as the start of the verdict-latency window
 
 A record stuck at `pending` is not a row. A record with no verdict is
 not a row. A record with status `superseded` is a row only when its

@@ -2,7 +2,7 @@
 
 The literal first PR after this scaffold. The goal is the schemas, the
 example record, and the decision record justifying the human-gate
-default — no runtime yet.
+default, with no runtime yet.
 
 ## Files this PR adds
 

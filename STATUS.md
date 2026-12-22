@@ -1,4 +1,4 @@
-# STATUS — review-queue
+# STATUS: review-queue
 
 Snapshot of where the repo stands at v0.1. The three sections below are
 the contract surface; downstream factory runs read them as input.
@@ -54,7 +54,7 @@ the contract surface; downstream factory runs read them as input.
 ## Known limits
 
 - The scoring run pulls records from `queue/`, `decided/`, and
-  `examples/`. There is no separate calibration set — the checked-in
+  `examples/`. There is no separate calibration set: the checked-in
   example row is the seed of the row set.
 - Only `file://` publish is wired end-to-end; `repo://` is parsed but
   the publisher exits with a stub message.

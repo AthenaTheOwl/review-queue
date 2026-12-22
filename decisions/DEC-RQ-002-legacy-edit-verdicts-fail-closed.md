@@ -1,4 +1,4 @@
-# DEC-RQ-002 — Legacy edit verdicts without a pinned digest are not approvals
+# DEC-RQ-002: Legacy edit verdicts without a pinned digest are not approvals
 
 Status: accepted, 2026-10-20
 Owner: vignesh
