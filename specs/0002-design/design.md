@@ -1,4 +1,4 @@
-# Design — 0002 Design ledger
+# Design: 0002 Design ledger
 
 Spec 0002 wires the schema from 0001 into a runnable Python CLI and
 adds the calibration discipline that distinguishes ReviewQueue from a

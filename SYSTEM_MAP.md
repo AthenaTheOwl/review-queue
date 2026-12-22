@@ -1,4 +1,4 @@
-# SYSTEM_MAP — ReviewQueue
+# SYSTEM_MAP: ReviewQueue
 
 Where the parts live and how the bytes flow through the scoring and
 calibration pipeline.
@@ -137,14 +137,14 @@ the ledger and obtain the same numbers.
 
 ## Where to look first
 
-- `PRODUCT_BRIEF.md` — what this is and who uses it.
-- `docs/METHODOLOGY.md` — what counts as a row and how scoring is
+- `PRODUCT_BRIEF.md`: what this is and who uses it.
+- `docs/METHODOLOGY.md`: what counts as a row and how scoring is
   computed.
-- `data/ledger/runs.jsonl` — every scoring run, append-only.
-- `examples/rec-2026-08-14-001.md` — first checked-in calibration row.
-- Spec `0002-design/` — the runnable CLI and calibration ledger spec.
-- DEC-RQ-001 — why human-gate is the default, and the auto-promote
+- `data/ledger/runs.jsonl`: every scoring run, append-only.
+- `examples/rec-2026-08-14-001.md`: first checked-in calibration row.
+- Spec `0002-design/`: the runnable CLI and calibration ledger spec.
+- DEC-RQ-001: why human-gate is the default, and the auto-promote
   thresholds the scoring run is measured against.
-- DEC-RQ-002 — an edit verdict without a pinned `approved_sha256`
+- DEC-RQ-002: an edit verdict without a pinned `approved_sha256`
   (recorded before R-RQ-007's pin) is not an approval; publish refuses
   it and asks for re-review.

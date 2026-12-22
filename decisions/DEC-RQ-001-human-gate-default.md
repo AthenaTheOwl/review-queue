@@ -1,4 +1,4 @@
-# DEC-RQ-001 — Human gate is the default; auto-promote is opt-in
+# DEC-RQ-001: Human gate is the default; auto-promote is opt-in
 
 Status: accepted, 2026-08-14
 Owner: vignesh
@@ -6,14 +6,14 @@ Owner: vignesh
 ## Context
 
 Every team running production AI has rebuilt a candidate-promotion
-queue informally — typically in Jira, Notion, or Asana — and most of
+queue informally (typically in Jira, Notion, or Asana) and most of
 those reinventions default to auto-promote. The candidate ships and a
 human only intervenes if a downstream signal is loud enough. That
 default is the wrong shape for the failure mode it is meant to catch:
 silent-bad candidates that pass without notice.
 
-ReviewQueue exists because the reverse default — human-gate by default,
-auto-promote as an explicit opt-in per record type — is the missing
+ReviewQueue exists because the reverse default (human-gate by default,
+auto-promote as an explicit opt-in per record type) is the missing
 primitive. The schema is the moat; the default is the discipline.
 
 ## Decision
@@ -64,6 +64,6 @@ the default stands.
 - Auto-promote by default, human-gate as opt-in. Rejected because the
   failure mode (silent-bad candidate ships) is harder to recover from
   than the slowness of a human gate.
-- Two-reviewer consensus by default. Deferred — adds queue latency
+- Two-reviewer consensus by default. Deferred: adds queue latency
   without evidence that single-reviewer verdicts are wrong often enough
   to justify it. Revisit if a calibration row records a reviewer error.

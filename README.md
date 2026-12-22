@@ -1,6 +1,6 @@
 # review-queue
 
-A draft came in claiming the ERCOT large-load queue doubled quarter over quarter. The source was one screenshot. It sits in the queue now with a recorded verdict — rejected, by a named human, at 14:55:10 — because "doubled quarter over quarter" with no queue export behind it is a headline, not a fact. review-queue is the thing that made someone stop and say no before it shipped.
+A draft came in claiming the ERCOT large-load queue doubled quarter over quarter. The source was one screenshot. It sits in the queue now with a recorded verdict (rejected, by a named human, at 14:55:10) because "doubled quarter over quarter" with no queue export behind it is a headline, not a fact. review-queue is the thing that made someone stop and say no before it shipped.
 
 ## Try a review
 
@@ -13,9 +13,9 @@ no verdicts.
 
 ## What it does
 
-An agent produces a candidate — a test case, a memory update, a draft brief, a skill, a contract clause. Most pipelines auto-promote it. This one doesn't. The candidate lands in a queue as a typed record carrying its provenance, its diff against current state, and a verdict slot that starts empty. A human approves, rejects, or edits. The action is logged. Only then does anything ship.
+An agent produces a candidate: a test case, a memory update, a draft brief, a skill, a contract clause. Most pipelines auto-promote it. This one doesn't. The candidate lands in a queue as a typed record carrying its provenance, its diff against current state, and a verdict slot that starts empty. A human approves, rejects, or edits. The action is logged. Only then does anything ship.
 
-The record is the point. A `candidate` is whatever the upstream agent wrote. A `promotion-record` wraps it with where it came from, what it changes, and who signed off. A `target` is where an approved record goes — a file path, a PR, a post. review-queue doesn't write candidates; it receives them and stands between them and production. The CLI is the queue, the verdict-recorder, and the publisher, and nothing else.
+The record is the point. A `candidate` is whatever the upstream agent wrote. A `promotion-record` wraps it with where it came from, what it changes, and who signed off. A `target` is where an approved record goes: a file path, a PR, a post. review-queue doesn't write candidates; it receives them and stands between them and production. The CLI is the queue, the verdict-recorder, and the publisher, and nothing else.
 
 ## Try it
 
@@ -108,7 +108,7 @@ A post or other external action needs its own explicit authorization.
 
 ## Live demo
 
-A Streamlit page renders the same human-gate queue interactively: status metrics, a ranked queue table, and a record inspector — pick a record, read its diff, its provenance, and its verdicts. It reads the committed records directly. No network, no secrets.
+A Streamlit page renders the same human-gate queue interactively: status metrics, a ranked queue table, and a record inspector (pick a record, read its diff, its provenance, and its verdicts). It reads the committed records directly. No network, no secrets.
 
 ```
 python -m uv run --with streamlit streamlit run streamlit_app.py
@@ -124,8 +124,8 @@ Deploy on Streamlit Community Cloud: New app -> repo `AthenaTheOwl/review-queue`
 
 review-queue is the gate the rest of the portfolio empties into. Other repos produce the candidates; this one holds them until a human acts:
 
-- [ai-field-brief](https://github.com/AthenaTheOwl/ai-field-brief) — drafts briefs that land here as candidates. The rejected ERCOT row above came off one of its traces.
-- [procurement-negotiation-lab](https://github.com/AthenaTheOwl/procurement-negotiation-lab) — shares the factory-checkpoint pattern, where an agent's output waits on a recorded decision before it counts.
+- [ai-field-brief](https://github.com/AthenaTheOwl/ai-field-brief): drafts briefs that land here as candidates. The rejected ERCOT row above came off one of its traces.
+- [procurement-negotiation-lab](https://github.com/AthenaTheOwl/procurement-negotiation-lab): shares the factory-checkpoint pattern, where an agent's output waits on a recorded decision before it counts.
 
 ## Layout
 

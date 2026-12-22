@@ -1,9 +1,9 @@
-# Tasks — 0001 Foundation
+# Tasks: 0001 Foundation
 
 Checkbox tasks ordered for the first two to three PRs after the
 scaffold.
 
-## PR 1 — Schema and example record
+## PR 1: Schema and example record
 
 - [ ] Write `schemas/promotion-record.schema.json` per R-RQ-001
 - [ ] Write `schemas/candidate.schema.json` (the optional wrapper
@@ -17,7 +17,7 @@ scaffold.
 - [ ] Add `scripts/validate_records.py` skeleton enforcing the state
       machine
 
-## PR 2 — CLI skeleton and submit command
+## PR 2: CLI skeleton and submit command
 
 - [ ] Implement `src/review_queue/cli.py` with `submit`, `list`,
       `decide`, `publish` command stubs
@@ -28,7 +28,7 @@ scaffold.
 - [ ] Add `scripts/voice_lint.py` skeleton
 - [ ] Wire CLI entry: `python -m review_queue ...`
 
-## PR 3 — Decide and publish commands plus DEC ledger
+## PR 3: Decide and publish commands plus DEC ledger
 
 - [ ] Implement `src/review_queue/decide.py` (mutates status,
       appends verdict, enforces state-machine constraints)

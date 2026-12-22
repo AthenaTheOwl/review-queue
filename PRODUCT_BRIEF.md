@@ -1,4 +1,4 @@
-# PRODUCT_BRIEF — ReviewQueue
+# PRODUCT_BRIEF: ReviewQueue
 
 ReviewQueue is a monthly-and-quarterly **control plane** that scores,
 calibrates, and audits the outputs of upstream AI agents. It is not a
